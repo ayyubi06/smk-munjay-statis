@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C3B2E"/>
+      <stop offset="100%" stop-color="#145A3A"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#F5F7F3" stroke-width="1" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <!-- Decorative geometric studio lighting shapes -->
+  <circle cx="980" cy="180" r="260" fill="#D9A441" fill-opacity="0.14"/>
+  <circle cx="220" cy="640" r="320" fill="#177245" fill-opacity="0.22"/>
+  <path d="M 0 680 Q 400 620 800 690 T 1200 650 L 1200 800 L 0 800 Z" fill="#0C3B2E" fill-opacity="0.55"/>
+  <!-- Main thematic visual illustration -->
+  <g transform="translate(600, 370)">
+    
+    <rect x="-230" y="-130" width="460" height="240" rx="12" fill="#092920" stroke="#F5F7F3" stroke-width="4"/>
+    <rect x="-180" y="10" width="50" height="70" fill="#177245"/>
+    <rect x="-105" y="-30" width="50" height="110" fill="#177245"/>
+    <rect x="-30" y="-75" width="50" height="155" fill="#D9A441"/>
+    <rect x="45" y="-45" width="50" height="125" fill="#177245"/>
+    <rect x="120" y="-95" width="50" height="175" fill="#D9A441"/>
+    <polyline points="-155,0 -80,-40 -5,-85 70,-55 145,-105" fill="none" stroke="#F5F7F3" stroke-width="5"/>
+    
+  </g>
+  <!-- Top right illustration badge -->
+  <g transform="translate(830, 48)">
+    <rect x="0" y="0" width="322" height="40" rx="4" fill="#0C3B2E" fill-opacity="0.85" stroke="#D9A441" stroke-width="1.5"/>
+    <text x="161" y="25" fill="#F5F7F3" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.5">ILUSTRASI KEGIATAN PRAKTIK</text>
+  </g>
+  <!-- Bottom caption plate -->
+  <g transform="translate(60, 660)">
+    <rect x="0" y="0" width="12" height="76" fill="#D9A441"/>
+    <text x="32" y="34" fill="#F5F7F3" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="0.5">Akuntansi dan Keuangan Lembaga (AKL)</text>
+    <text x="32" y="64" fill="#D9A441" font-family="sans-serif" font-size="18" font-weight="600" letter-spacing="0.5">Laboratorium Akuntansi Digital, Perpajakan &amp; Manajemen Keuangan</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C3B2E"/>
+      <stop offset="100%" stop-color="#14533C"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#F5F7F3" stroke-width="1" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="960" cy="180" r="240" fill="#D9A441" fill-opacity="0.14"/>
+  <circle cx="240" cy="620" r="290" fill="#177245" fill-opacity="0.22"/>
+  <path d="M 0 680 Q 400 620 800 690 T 1200 650 L 1200 800 L 0 800 Z" fill="#0C3B2E" fill-opacity="0.55"/>
+  <g transform="translate(600, 360)">
+    
+    <rect x="-260" y="-110" width="520" height="210" fill="#092920" stroke="#F5F7F3" stroke-width="5"/>
+    <polygon points="-290,-110 0,-210 290,-110" fill="#177245" stroke="#D9A441" stroke-width="5"/>
+    <rect x="-210" y="-65" width="75" height="65" fill="#D9A441"/>
+    <rect x="-100" y="-65" width="75" height="65" fill="#F5F7F3"/>
+    <rect x="25" y="-65" width="75" height="65" fill="#F5F7F3"/>
+    <rect x="135" y="-65" width="75" height="65" fill="#D9A441"/>
+    <rect x="-45" y="20" width="90" height="80" fill="#D9A441"/>
+    
+  </g>
+  <g transform="translate(810, 48)">
+    <rect x="0" y="0" width="342" height="40" rx="4" fill="#0C3B2E" fill-opacity="0.88" stroke="#D9A441" stroke-width="1.5"/>
+    <text x="171" y="25" fill="#F5F7F3" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.4">ILUSTRASI FASILITAS KAMPUS</text>
+  </g>
+  <g transform="translate(60, 660)">
+    <rect x="0" y="0" width="12" height="76" fill="#D9A441"/>
+    <text x="32" y="34" fill="#F5F7F3" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="0.5">Gedung Sekolah Representatif</text>
+    <text x="32" y="64" fill="#D9A441" font-family="sans-serif" font-size="18" font-weight="600" letter-spacing="0.5">Ruang Kelas Teori, Kantor Tata Usaha &amp; Lingkungan Belajar Kampus</text>
+  </g>
+</svg>
