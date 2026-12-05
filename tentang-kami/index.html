@@ -131,95 +131,43 @@
 
   <main id="main-content">
 
-    <!-- 1. Hero Foto Kampus & Positioning (PRD 5.6.1 Butir 1 & 2) -->
-    <section class="inner-hero">
+    <!-- SEKSI 1: Hero Foto Kampus memakai aset ilustrasi praktik yang ada, ditandai ilustrasi mengikuti pola footer -->
+    <section class="inner-hero about-hero" aria-labelledby="about-hero-title">
       <div class="container">
         <div class="breadcrumb-nav">
           <a href="/index.html">Beranda</a> <span>/</span> <span>Kenali Kami (Tentang Kami)</span>
         </div>
-        <div class="inner-hero__grid inner-hero__grid--split">
-          <div>
-            <span class="eyebrow">PROFIL SEKOLAH • KESUGIHAN, CILACAP</span>
-            <h1>Kenali SMK Al Munawwarah</h1>
-            <h2>Kami Menciptakan Generasi Pemimpin Berikutnya.</h2>
-            <p class="lead-in">
-              SMK Al Munawwarah Cilacap adalah lembaga pendidikan kejuruan swasta yang berlokasi di Kesugihan, Cilacap. Sekolah ini berkomitmen untuk mencetak lulusan yang tidak hanya kompeten di bidang teknis, tetapi juga memiliki karakter Islami yang kuat.
-            </p>
-            <p>
-              Melalui penyelenggaraan 4 program keahlian unggulan-Teknik Komputer dan Jaringan (TKJ), Teknik Kendaraan Ringan Otomotif (TKRO), Akuntansi dan Keuangan Lembaga (AKL), serta Teknik Pembangkit Tenaga Listrik (TPTL)-kami mendidik generasi muda agar siap bekerja, berwirausaha, dan berkontribusi nyata bagi masyarakat.
-            </p>
-          </div>
-          <figure class="inner-hero__media" style="margin:0;">
-            <img src="/assets/img/fasilitas-gedung.svg" alt="Ilustrasi Gedung Sekolah Representatif Kampus SMK Al Munawwarah Cilacap" width="800" height="533">
-          </figure>
+        <div class="about-hero__header">
+          <span class="eyebrow">KENALI KAMI • KESUGIHAN, CILACAP</span>
+          <h1 id="about-hero-title" class="about-hero__title">Tentang SMK Al Munawwarah</h1>
         </div>
+        <figure class="about-hero__figure">
+          <img
+            src="/assets/img/hero-praktik.svg"
+            srcset="/assets/img/hero-praktik.svg 256w, /assets/img/hero-praktik.svg 512w, /assets/img/hero-praktik.svg 800w, /assets/img/hero-praktik.svg 1200w, /assets/img/hero-praktik.svg 1600w, /assets/img/hero-praktik.svg 2200w"
+            sizes="(max-width: 1180px) 100vw, 1116px"
+            alt="Ilustrasi kegiatan praktik kejuruan terpadu di kampus SMK Al Munawwarah Cilacap"
+            width="1200"
+            height="675">
+          <figcaption class="about-hero__caption">
+            <strong>Keterangan Ilustrasi:</strong> Visual kampus dan kegiatan praktik di atas adalah ilustrasi, bukan foto dokumentasi asli SMK Al Munawwarah, sambil menunggu penyediaan aset foto resmi dari pihak sekolah.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 3. Quick Facts: Hanya Angka Terverifikasi (PRD 5.6.1 Butir 3) -->
-    <section class="quick-facts-section" aria-labelledby="about-facts-heading">
-      <div class="container">
-        <div class="quick-facts-header">
-          <span class="eyebrow eyebrow--on-dark">DATA TERVERIFIKASI SEKOLAH</span>
-          <h2 id="about-facts-heading">Quick Facts SMK Al Munawwarah</h2>
-          <p>Statistik resmi yang terverifikasi dari penyelenggaraan akademik, fasilitas kampus, dan capaian prestasi SMK Al Munawwarah Cilacap:</p>
-        </div>
-
-        <div class="quick-facts-grid">
-          <div class="fact-card">
-            <h4 class="fact-card__number" data-counter-target="1500" data-counter-suffix="+" data-counter-display="1.500+">1.500+</h4>
-            <h6 class="fact-card__label">Siswa Aktif</h6>
-            <p class="fact-card__detail">Peserta didik aktif lintas tingkat kelas dan jurusan.</p>
-          </div>
-
-          <div class="fact-card">
-            <h4 class="fact-card__number" data-counter-target="4" data-counter-suffix="" data-counter-display="4">4</h4>
-            <h6 class="fact-card__label">Program Keahlian</h6>
-            <p class="fact-card__detail">TKJ, TKRO, AKL, dan TPTL dalam satu kampus terpadu.</p>
-          </div>
-
-          <div class="fact-card">
-            <h4 class="fact-card__number">B+</h4>
-            <h6 class="fact-card__label">Akreditasi Sekolah</h6>
-            <p class="fact-card__detail">Standar mutu pendidikan kejuruan terakreditasi B+.</p>
-          </div>
-
-          <div class="fact-card">
-            <h4 class="fact-card__number" data-counter-target="8" data-counter-suffix="" data-counter-display="8">8</h4>
-            <h6 class="fact-card__label">Fasilitas Utama</h6>
-            <p class="fact-card__detail">Gedung, 4 lab/bengkel praktik, masjid, perpustakaan, area parkir.</p>
-          </div>
-        </div>
-
-        <div class="achievement-banner">
-          <div>
-            <strong>Prestasi Terverifikasi:</strong> Juara 1 LKS ITNSA / ITNA Tingkat Kabupaten • <strong>4 Syarat Misi Pendidikan:</strong> Integrasi Keislaman &amp; IPTEK, CBT &amp; PBT, Kemitraan DU/DI, dan Kewirausahaan.
-          </div>
-          <a href="/tentang-kami/fasilitas.html" class="small-button button-secondary-1" style="border-color:#161515; color:#161515;">
-            <span>Lihat 8 Fasilitas</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4, 5, 6. Visi, Prinsip Panduan, dan Visi Strategis (PRD 5.6.1 Butir 4, 5, 6) -->
-    <section class="page-section">
+    <!-- SEKSI 2: H2 "Kami Menciptakan Generasi Pemimpin Berikutnya", 2 paragraf positioning dan sejarah singkat -->
+    <section class="page-section about-positioning" aria-labelledby="positioning-heading">
       <div class="container">
         <div class="two-col-layout">
           <div>
-            <h4>Visi &amp; Misi Utama</h4>
-            <h2 class="belief-title-fraunces" style="margin-bottom:28px;">
-              "Mewujudkan sumber daya manusia yang berakhlak mulia, mandiri, produktif, kompeten, dan kreatif."
-            </h2>
-
-            <h4>Prinsip Panduan</h4>
-            <p>
-              Lima nilai utama yang terkandung langsung di dalam Visi SMK Al Munawwarah menjadi kompas moral dan akademik seluruh warga sekolah: <strong>Berakhlak Mulia</strong>, <strong>Mandiri</strong>, <strong>Produktif</strong>, <strong>Kompeten</strong>, dan <strong>Kreatif</strong>. Kelima prinsip ini ditanamkan setiap hari melalui integrasi ibadah di masjid kampus, ketertiban praktik di bengkel, dan kegiatan kebersamaan siswa.
+            <span class="eyebrow">PROFIL &amp; SEJARAH SINGKAT</span>
+            <h2 id="positioning-heading" class="about-secondary-heading">Kami Menciptakan Generasi Pemimpin Berikutnya</h2>
+            <p class="lead-in">
+              SMK Al Munawwarah Cilacap adalah lembaga pendidikan kejuruan swasta di Jalan Kutilang No. 1 Slarang, Kecamatan Kesugihan, Kabupaten Cilacap, Jawa Tengah. Sekolah ini berkomitmen mencetak lulusan yang kompeten di bidang teknis sekaligus memiliki karakter Islami yang kuat.
             </p>
-
-            <h4 style="margin-top:36px;">Visi Strategis</h4>
             <p>
-              Memperkuat posisi SMK Al Munawwarah Cilacap sebagai pusat pendidikan kejuruan yang unggul di Kabupaten Cilacap dengan menyelaraskan kurikulum berbasis kompetensi dan produksi terhadap perkembangan teknologi industri 4.0 serta memperluas jejaring Dunia Usaha dan Dunia Industri (DU/DI).
+              Dalam penyelenggaraan pendidikannya di Kabupaten Cilacap, SMK Al Munawwarah berkembang menghadirkan empat program keahlian utama, yakni Teknik Komputer dan Jaringan (TKJ), Teknik Kendaraan Ringan Otomotif (TKRO), Akuntansi dan Keuangan Lembaga (AKL), serta Teknik Pembangkit Tenaga Listrik (TPTL). Keempat jurusan tersebut didukung delapan fasilitas belajar dan praktik dalam satu kampus terpadu agar peserta didik siap bekerja, berwirausaha, dan berkontribusi nyata bagi masyarakat.
             </p>
           </div>
 
@@ -238,11 +186,150 @@
       </div>
     </section>
 
-    <!-- 7. Tiga Blok Nilai memakai 4 Butir Misi Asli SMK (PRD 5.6.1 Butir 7) -->
-    <section class="page-section page-section--tint">
+    <!-- SEKSI 3: H2 "Quick Facts", grid statistik berisi angka terverifikasi saja -->
+    <section class="quick-facts-section" aria-labelledby="about-facts-heading">
+      <div class="container">
+        <div class="quick-facts-header">
+          <span class="eyebrow eyebrow--on-dark">DATA TERVERIFIKASI SEKOLAH</span>
+          <h2 id="about-facts-heading" class="about-secondary-heading about-secondary-heading--on-dark">Quick Facts</h2>
+          <p>Statistik resmi yang terverifikasi dari arsip penyelenggaraan pendidikan dan fasilitas kampus SMK Al Munawwarah Cilacap:</p>
+        </div>
+
+        <div class="quick-facts-grid">
+          <div class="fact-card">
+            <h4 class="fact-card__number" data-counter-target="1500" data-counter-suffix="+" data-counter-display="1.500+">1.500+</h4>
+            <h6 class="fact-card__label">Siswa Aktif</h6>
+            <p class="fact-card__detail">Peserta didik aktif lintas tingkat kelas dan program keahlian.</p>
+          </div>
+
+          <div class="fact-card">
+            <h4 class="fact-card__number" data-counter-target="4" data-counter-suffix="" data-counter-display="4">4</h4>
+            <h6 class="fact-card__label">Jurusan</h6>
+            <p class="fact-card__detail">TKJ, TKRO, AKL, dan TPTL dalam satu kampus terpadu.</p>
+          </div>
+
+          <div class="fact-card">
+            <h4 class="fact-card__number">B+</h4>
+            <h6 class="fact-card__label">Akreditasi</h6>
+            <p class="fact-card__detail">Standar mutu pendidikan kejuruan terakreditasi B+.</p>
+          </div>
+
+          <div class="fact-card">
+            <h4 class="fact-card__number" data-counter-target="8" data-counter-suffix="" data-counter-display="8">8</h4>
+            <h6 class="fact-card__label">Fasilitas</h6>
+            <p class="fact-card__detail">Gedung, 4 lab dan bengkel praktik, masjid, perpustakaan, serta area parkir.</p>
+          </div>
+        </div>
+
+        <div class="achievement-banner">
+          <div>
+            <strong>Prestasi Terverifikasi:</strong> Juara 1 LKS ITNSA / ITNA Tingkat Kabupaten • <strong>4 Butir Misi Pendidikan:</strong> Integrasi Keislaman &amp; IPTEK, CBT &amp; PBT, Kemitraan DU/DI, dan Kewirausahaan.
+          </div>
+          <a href="/tentang-kami/fasilitas.html" class="small-button button-secondary-1" style="border-color:#161515; color:#161515;">
+            <span>Lihat 8 Fasilitas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI 4: Misi sebagai H2 satu kalimat memakai visi SMK di bagian 6 -->
+    <section class="page-section page-section--white about-mission-section" aria-labelledby="mission-heading">
+      <div class="container">
+        <div class="about-mission-box">
+          <span class="eyebrow">MISI</span>
+          <h2 id="mission-heading" class="belief-title-fraunces about-mission-statement">
+            Mewujudkan sumber daya manusia yang berakhlak mulia, mandiri, produktif, kompeten, dan kreatif.
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI 5: Prinsip Panduan (5 nilai: jujur, tanggung jawab, aman, hormat, baik) + paragraf riwayat singkat dari misi 4 butir -->
+    <section class="page-section page-section--tint about-principles-section" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">NILAI PANDUAN WARGA SEKOLAH</span>
+          <h2 id="principles-heading" class="about-secondary-heading">Prinsip Panduan</h2>
+          <p class="lead-in">
+            Lima prinsip panduan berikut menuntun sikap dan kebiasaan belajar sehari-hari seluruh warga SMK Al Munawwarah Cilacap, mulai dari ruang kelas, laboratorium, bengkel praktik, hingga kegiatan bersama di kampus.
+          </p>
+        </div>
+
+        <div class="principles-grid" role="list" aria-label="Lima Prinsip Panduan SMK Al Munawwarah">
+          <article class="principle-card" role="listitem">
+            <span class="principle-card__num">01</span>
+            <h3>Jujur</h3>
+            <p>Menjunjung kejujuran dalam ujian, pelaporan hasil praktik, pengelolaan data, serta ucapan sehari-hari.</p>
+          </article>
+
+          <article class="principle-card" role="listitem">
+            <span class="principle-card__num">02</span>
+            <h3>Tanggung Jawab</h3>
+            <p>Menjaga kedisiplinan belajar, merawat peralatan laboratorium dan bengkel, serta menuntaskan amanah yang diberikan.</p>
+          </article>
+
+          <article class="principle-card" role="listitem">
+            <span class="principle-card__num">03</span>
+            <h3>Aman</h3>
+            <p>Mengutamakan keselamatan kerja praktik dan menciptakan suasana belajar yang tertib serta ramah bagi semua siswa.</p>
+          </article>
+
+          <article class="principle-card" role="listitem">
+            <span class="principle-card__num">04</span>
+            <h3>Hormat</h3>
+            <p>Menghormati orang tua, guru, staf, serta menghargai sesama peserta didik dari seluruh program keahlian.</p>
+          </article>
+
+          <article class="principle-card" role="listitem">
+            <span class="principle-card__num">05</span>
+            <h3>Baik</h3>
+            <p>Menumbuhkan kepedulian, adab Islami, dan kebaikan nyata melalui ibadah berjamaah serta kebersamaan warga sekolah.</p>
+          </article>
+        </div>
+
+        <div class="about-principles-history">
+          <p>
+            Kelima prinsip panduan tersebut berakar pada empat butir misi SMK Al Munawwarah: menyelenggarakan pendidikan yang mengintegrasikan nilai-nilai keislaman dengan ilmu pengetahuan dan teknologi, melaksanakan pembelajaran berbasis kompetensi (<em>Competency Based Training</em>) dan berbasis produksi (<em>Production Based Training</em>), meningkatkan kerja sama dengan Dunia Usaha dan Dunia Industri (DU/DI), serta membekali peserta didik dengan keterampilan wirausaha.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI 6: Visi Strategis (paragraf singkat dari misi SMK) -->
+    <section class="page-section page-section--white about-strategic-section" aria-labelledby="strategic-heading">
+      <div class="container">
+        <div class="about-strategic-grid">
+          <div>
+            <span class="eyebrow">ARAH PENGEMBANGAN</span>
+            <h2 id="strategic-heading" class="about-secondary-heading">Visi Strategis</h2>
+            <p class="lead-in">
+              SMK Al Munawwarah mengarahkan seluruh program pendidikannya agar penguasaan ilmu pengetahuan dan teknologi berjalan seiring dengan pembinaan akhlak mulia, kemandirian, produktivitas, kompetensi teknis, dan kreativitas siswa.
+            </p>
+            <p>
+              Arah strategis tersebut dijalankan melalui empat langkah utama misi sekolah: memadukan pendidikan keislaman dengan IPTEK, memperkuat pembelajaran praktik berbasis kompetensi dan produksi di laboratorium serta bengkel, memperluas kemitraan bersama Dunia Usaha dan Dunia Industri (DU/DI), dan menumbuhkan keterampilan wirausaha agar lulusan siap melangkah ke dunia kerja maupun usaha mandiri.
+            </p>
+          </div>
+          <div class="about-strategic-card">
+            <span class="eyebrow eyebrow--on-dark">EMPAT BUTIR MISI SEKOLAH</span>
+            <ol class="about-mission-list">
+              <li>Mengintegrasikan nilai-nilai keislaman dengan ilmu pengetahuan dan teknologi.</li>
+              <li>Melaksanakan pembelajaran berbasis kompetensi (CBT) dan berbasis produksi (PBT).</li>
+              <li>Meningkatkan kerja sama dengan Dunia Usaha dan Dunia Industri (DU/DI).</li>
+              <li>Membekali peserta didik dengan keterampilan wirausaha.</li>
+            </ol>
+            <a href="/tentang-kami/sambutan-kepala-sekolah.html" class="small-button button-amber-1">
+              <span>Baca Sambutan Kepala Sekolah</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI 7: Tiga Blok Nilai (masing-masing H3, paragraf dari misi 4 butir, gambar cut-out dari aset SVG yang ada) -->
+    <section class="page-section page-section--tint about-values-section" aria-labelledby="values-heading">
       <div class="container">
         <span class="eyebrow">MISI SMK AL MUNAWWARAH DALAM TINDAKAN</span>
-        <h2>Tiga Pilar Nilai Sekolah</h2>
+        <h2 id="values-heading" class="about-secondary-heading">Tiga Pilar Nilai Sekolah</h2>
         <div class="cards-grid-3" style="margin-top:28px;">
           <article class="pillar-card">
             <div class="pillar-card__cutout">
@@ -285,7 +372,7 @@
                 <span class="eyebrow">MISI BUTIR 3 &amp; 4</span>
                 <h3>Pembelajaran Dunia Nyata</h3>
                 <p>
-                  Meningkatkan kerjasama dengan Dunia Usaha dan Dunia Industri (DU/DI) serta membekali peserta didik dengan keterampilan wirausaha yang siap diterapkan.
+                  Meningkatkan kerja sama dengan Dunia Usaha dan Dunia Industri (DU/DI) serta membekali peserta didik dengan keterampilan wirausaha yang siap diterapkan.
                 </p>
               </div>
               <a href="/akademik/pengalaman-khas.html" class="custom-hyperlink">Lihat Pengalaman Khas <span>→</span></a>
@@ -294,7 +381,7 @@
         </div>
       </div>
     </section>
-    
+
   </main>
 
   <!-- FOOTER GAYA SHADY SIDE (PRD 7.2 & design.md Bagian 5.6) -->

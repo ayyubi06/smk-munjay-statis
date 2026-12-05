@@ -87,7 +87,7 @@ video {
 a {
   color: var(--color-primary);
   text-decoration: none;
-  transition: color 0.3s ease, opacity 0.3s ease;
+  transition: opacity 0.3s;
 }
 
 a:focus-visible,
@@ -268,19 +268,24 @@ h6 {
 }
 
 .skip-link {
-  position: absolute;
-  top: -100px;
+  position: fixed;
+  top: 12px;
   left: 16px;
   z-index: 1000;
   background-color: var(--color-primary);
   color: var(--color-white);
   padding: 12px 20px;
   font-weight: 700;
-  transition: transform 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-200%);
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .skip-link:focus {
-  top: 12px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 /* ==========================================================================
@@ -303,7 +308,7 @@ h6 {
   position: relative;
   overflow: hidden;
   text-decoration: none;
-  transition: transform 0.3s ease, background-position 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .button-primary-1 {
@@ -314,6 +319,12 @@ h6 {
   color: var(--color-white);
   border: 1px solid var(--color-secondary);
   border-bottom: 2px solid var(--color-primary);
+  transition: background-position 0.3s, transform 0.7s, opacity 0.7s;
+}
+
+.button-primary-1 > span {
+  display: inline-block;
+  transition: transform 0.5s;
 }
 
 .button-primary-1:hover,
@@ -377,7 +388,7 @@ h6 {
   background-color: var(--color-accent);
   transform: scaleX(0.28);
   transform-origin: left center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s;
 }
 
 .custom-hyperlink:hover::after,
@@ -397,13 +408,15 @@ h6 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.5s, transform 0.5s;
+  animation: preloader-auto-hide 0.5s 1.3s forwards;
   pointer-events: none;
 }
 
 .site-preloader.is-hidden {
   opacity: 0;
   transform: scale(1.04);
+  visibility: hidden;
 }
 
 .preloader-circle {
@@ -413,7 +426,7 @@ h6 {
   border-radius: 50%;
   background-color: var(--color-primary-tint);
   transform: scale(0);
-  animation: preloader-ring 1.6s ease-out forwards;
+  animation: preloader-ring 1.5s forwards;
 }
 
 .preloader-logo-wrap {
@@ -423,9 +436,9 @@ h6 {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  transform: scale(0.4);
+  transform: scale(0);
   opacity: 0;
-  animation: preloader-logo 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: preloader-logo 1s forwards;
 }
 
 .preloader-logo-wrap img {
@@ -445,7 +458,7 @@ h6 {
 @keyframes preloader-logo {
   0% {
     opacity: 0;
-    transform: scale(0.3);
+    transform: scale(0);
   }
   100% {
     opacity: 1;
@@ -464,6 +477,24 @@ h6 {
   }
 }
 
+@keyframes preloader-auto-hide {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+  }
+  99% {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+  }
+}
+
 /* ==========================================================================
    4. HEADER & SATU ELEMEN NAV (design.md Bagian 5.1 & PRD 4.1)
    ========================================================================== */
@@ -473,7 +504,7 @@ h6 {
   z-index: 500;
   background-color: var(--color-bg);
   border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 14%, transparent);
-  transition: transform 0.35s ease;
+  transition: transform 0.3s;
 }
 
 .site-header.is-hidden-scroll {
@@ -558,7 +589,7 @@ h6 {
   width: 24px;
   height: 2.5px;
   background-color: var(--color-soft-black);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .main-nav.is-open .nav-toggle-bar:nth-child(1) {
@@ -588,14 +619,16 @@ h6 {
     padding: 28px 24px 48px;
     overflow-y: auto;
     opacity: 0;
+    visibility: hidden;
     transform: translateY(-12px);
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
     border-top: 2px solid var(--color-primary);
   }
 
   .main-nav.is-open .nav-links-wrapper {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
   }
@@ -698,7 +731,7 @@ h6 {
     line-height: 1.2;
     text-transform: uppercase;
     position: relative;
-    transition: transform 0.5s ease;
+    transition: transform 0.5s;
   }
 
   .nav-link::before {
@@ -711,7 +744,7 @@ h6 {
     background-color: var(--color-amber-highlight);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.5s ease;
+    transition: transform 0.5s;
     z-index: -1;
   }
 
@@ -744,7 +777,7 @@ h6 {
     width: 51px;
     height: 50px;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s;
   }
 
   .nav-logo-center-link:hover img {
@@ -773,15 +806,17 @@ h6 {
     border-top: 2px solid var(--color-accent);
     box-shadow: 0 12px 24px -12px color-mix(in oklab, var(--color-soft-black) 20%, transparent);
     opacity: 0;
+    visibility: hidden;
     transform: translateY(8px);
     pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition: opacity 0.5s, transform 0.5s, visibility 0.5s;
     z-index: 40;
   }
 
   .nav-item:hover .nav-sub,
   .nav-item:focus-within .nav-sub {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
   }
@@ -796,7 +831,7 @@ h6 {
     font-size: 0.8125rem;
     font-weight: 700;
     color: var(--color-primary);
-    transition: background-color 0.25s ease;
+    transition: opacity 0.3s, transform 0.3s;
   }
 
   .nav-sub a:hover,
@@ -841,7 +876,7 @@ h6 {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 8px 16px 22px;
+  padding: 8px 16px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -866,8 +901,8 @@ h6 {
   line-height: 0.96;
   letter-spacing: 0.01em;
   margin: 0;
-  /* Skala layar sempit & tablet agar terbaca utuh 2 baris tanpa pernah terpotong */
-  font-size: clamp(3.1rem, 13.5vw, 8.75rem);
+  /* Skala layar sempit & tablet agar terbaca utuh 2 baris (maks <= 2.5x min sesuai PRD §2) */
+  font-size: clamp(3.5rem, 12.5vw, 8.75rem);
 }
 
 @media (max-width: 799px) {
@@ -907,12 +942,27 @@ h6 {
   }
 }
 
-/* Media Hero & Badge Bundar Bergerigi */
+/* Media Hero & Badge Bundar Bergerigi (Padding & margin-top bertingkat 20/40/60px sesuai §3.5) */
 .hero-media-container {
   max-width: 1260px;
-  margin: 0 auto;
+  margin: 20px auto 0;
   padding: 0 20px;
   position: relative;
+}
+
+@media (min-width: 800px) {
+  .hero-media-container {
+    margin-top: 40px;
+    padding: 0 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-media-container {
+    max-width: 1340px;
+    margin-top: 60px;
+    padding: 0 60px;
+  }
 }
 
 .hero-media-frame {
@@ -925,8 +975,10 @@ h6 {
 .hero-figure {
   margin: 0;
   position: relative;
+  width: 100%;
   overflow: hidden;
   aspect-ratio: 16 / 9;
+  background-color: var(--color-primary);
 }
 
 @media (max-width: 640px) {
@@ -935,16 +987,21 @@ h6 {
   }
 }
 
-.hero-figure img {
+.hero-figure > img,
+.hero-figure > video,
+.hero-media {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-/* Badge Bundar Bergerigi di tepi kiri media hero sekitar sepertiga dari atas (33%) */
+/* Badge Bundar Bergerigi: pusat 22% (<800px), 18% (800-999px), 15% (>=1000px) sesuai §7 Tugas 1 */
 .circular-button {
   position: absolute;
-  top: 33%;
+  top: 22%;
   left: -10px;
   transform: translateY(-50%);
   width: 91px;
@@ -955,7 +1012,7 @@ h6 {
   justify-content: center;
   text-decoration: none;
   border-radius: 50%;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s;
 }
 
 .circular-button:hover,
@@ -965,6 +1022,7 @@ h6 {
 
 @media (min-width: 800px) {
   .circular-button {
+    top: 18%;
     width: 129px;
     height: 129px;
     left: -24px;
@@ -973,6 +1031,7 @@ h6 {
 
 @media (min-width: 1000px) {
   .circular-button {
+    top: 15%;
     width: 160px;
     height: 160px;
     left: -38px;
@@ -990,12 +1049,24 @@ h6 {
   width: 42%;
   height: 42%;
   border-radius: 50%;
-  background-color: var(--color-accent);
-  color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.375rem;
+  transition: all 1s;
+}
+
+.circular-button__center svg {
+  width: 0.72em;
+  height: 0.72em;
+}
+
+.circular-button:hover .circular-button__center,
+.circular-button:focus-visible .circular-button__center {
+  transform: scale(1.1);
 }
 
 @media (min-width: 800px) {
@@ -1067,7 +1138,7 @@ h6 {
   display: flex;
   align-items: center;
   width: max-content;
-  animation: marquee-scroll 26s linear infinite;
+  animation: marquee-scroll 20s linear infinite;
 }
 
 .marquee-item {
@@ -1121,14 +1192,16 @@ h6 {
   z-index: 580;
   background-color: color-mix(in oklab, var(--color-soft-black) 65%, transparent);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.5s, visibility 0.5s;
   display: flex;
   justify-content: flex-end;
 }
 
 .news-social-drawer.is-active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -1140,7 +1213,7 @@ h6 {
   overflow-y: auto;
   padding: 28px 24px 48px;
   transform: translateX(100%);
-  transition: transform 0.35s ease;
+  transition: transform 0.5s;
   border-left: 3px solid var(--color-primary);
 }
 
@@ -1242,7 +1315,7 @@ h6 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s;
 }
 
 .belief-card:hover {
@@ -1311,20 +1384,24 @@ h6 {
   flex-direction: column;
   justify-content: flex-end;
   min-height: 320px;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s;
 }
 
 @media (min-width: 1000px) {
   .jurusan-panel {
     flex: 1;
     min-height: 100%;
-    transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease;
+    transition: transform 0.5s;
   }
 
   .jurusan-panel:hover,
-  .jurusan-panel:focus-within,
-  .jurusan-panel.is-expanded {
-    flex: 1.85;
+  .jurusan-panel:focus-within {
+    transform: translateY(-6px);
+  }
+
+  .jurusan-panel:hover .jurusan-panel__media img,
+  .jurusan-panel:focus-within .jurusan-panel__media img {
+    transform: scale(1.04);
   }
 }
 
@@ -1338,7 +1415,7 @@ h6 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease, opacity 0.4s ease;
+  transition: transform 0.5s, opacity 0.5s;
 }
 
 .jurusan-panel__scrim {
@@ -1420,7 +1497,7 @@ h6 {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .jurusan-panel__toggle:hover {
@@ -1599,7 +1676,7 @@ h6 {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s;
 }
 
 .pillar-card:hover {
@@ -1625,6 +1702,15 @@ h6 {
   flex-direction: column;
   flex-grow: 1;
   justify-content: space-between;
+}
+
+.pillar-card__body h3 {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--color-primary);
+  margin-bottom: 14px;
 }
 
 /* ==========================================================================
@@ -1773,7 +1859,7 @@ h6 {
   border: 2px solid var(--color-primary);
   position: relative;
   overflow: hidden;
-  transition: transform 0.4s ease, opacity 0.4s ease;
+  transition: transform 0.5s, opacity 0.5s;
   cursor: pointer;
 }
 
@@ -1889,7 +1975,7 @@ h6 {
   font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .teacher-nav-btn:hover {
@@ -1966,7 +2052,7 @@ h6 {
   padding: 28px 24px;
   text-decoration: none;
   color: var(--color-body-text);
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.3s, opacity 0.3s;
   position: relative;
 }
 
@@ -2056,7 +2142,7 @@ h6 {
   justify-content: center;
   font-weight: 900;
   font-size: 1.25rem;
-  transition: transform 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .faq-item[open] .faq-icon {
@@ -2108,7 +2194,7 @@ h6 {
   background-color: transparent;
   color: var(--color-primary);
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: opacity 0.3s, transform 0.3s;
 }
 
 .tab-btn[aria-selected="true"] {
@@ -2141,7 +2227,7 @@ h6 {
   border: 1px solid color-mix(in oklab, var(--color-primary) 20%, transparent);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s;
 }
 
 .news-card:hover {
@@ -2476,13 +2562,15 @@ h6 {
   padding: 32px 20px 60px;
   overflow-y: auto;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(-16px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
 }
 
 .search-overlay.is-active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -2550,6 +2638,24 @@ h6 {
   .marquee-track {
     animation: none !important;
   }
+
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Reveal Seksi Progresif (§3.4 & §7 Tugas 4: hanya aktif saat JS menandai seksi di bawah viewport;
+   konten tampil penuh 100% bila JS tidak berjalan) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s, transform 0.5s;
 }
 
 /* ==========================================================================
@@ -2640,6 +2746,11 @@ h6 {
   border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 14%, transparent);
 }
 
+/* Pastikan kontras eyebrow di atas latar tint lolos >= 4,5:1 (PRD §2 & §8.6) */
+.page-section--tint .eyebrow:not(.eyebrow--on-dark) {
+  color: var(--color-primary);
+}
+
 .page-section--white {
   background-color: var(--color-white);
   border-top: 1px solid color-mix(in oklab, var(--color-primary) 14%, transparent);
@@ -2716,7 +2827,7 @@ h6 {
   font-weight: 700;
   font-size: 0.9375rem;
   color: var(--color-primary);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .sidebar-nav-list a:hover,
@@ -2956,4 +3067,187 @@ h6 {
   display: block;
   font-size: 0.75rem;
   color: var(--color-bg);
+}
+
+/* ==========================================================================
+   19. HALAMAN TENTANG KAMI 7 SEKSI (PRD-LENGKAP §7 Tugas 2)
+   ========================================================================== */
+.about-hero {
+  padding: 36px 0 52px;
+}
+
+.about-hero__header {
+  margin-bottom: 24px;
+}
+
+.about-hero__title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  color: var(--color-primary);
+  margin-bottom: 0;
+}
+
+.about-hero__figure {
+  margin: 0;
+  border: 2px solid var(--color-primary);
+  background-color: var(--color-primary);
+  overflow: hidden;
+}
+
+.about-hero__figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .about-hero__figure img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.about-hero__caption {
+  padding: 14px 18px;
+  background-color: var(--color-amber-soft);
+  border-top: 2px solid var(--color-primary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-body-text);
+}
+
+.about-hero__caption strong {
+  color: var(--color-primary);
+}
+
+.about-secondary-heading {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 3.6vw, 3.5rem);
+  line-height: 1.2;
+  color: var(--color-primary);
+  margin-bottom: 22px;
+}
+
+.about-secondary-heading--on-dark {
+  color: var(--color-white);
+  margin-bottom: 8px;
+}
+
+.about-mission-box {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.about-mission-statement {
+  margin-bottom: 0;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 640px) {
+  .principles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .principles-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.principle-card {
+  background-color: var(--color-white);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 22%, transparent);
+  border-top: 4px solid var(--color-primary);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.3s;
+}
+
+.principle-card:hover {
+  transform: translateY(-4px);
+}
+
+.principle-card__num {
+  font-family: var(--font-headline);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-secondary);
+}
+
+.principle-card h3 {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.principle-card p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-body-text);
+  margin-bottom: 0;
+}
+
+.about-principles-history {
+  background-color: var(--color-white);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 20%, transparent);
+  border-left: 6px solid var(--color-primary);
+  padding: 24px 28px;
+}
+
+.about-principles-history p {
+  margin-bottom: 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-body-text);
+}
+
+.about-strategic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .about-strategic-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+  }
+}
+
+.about-strategic-card {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-top: 6px solid var(--color-accent);
+  padding: 32px 28px;
+}
+
+.about-mission-list {
+  margin: 12px 0 24px;
+  padding-left: 20px;
+  color: var(--color-bg);
+  font-size: 0.975rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }

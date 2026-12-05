@@ -56,16 +56,28 @@
       document.body.classList.toggle("is-locked", isOpen);
     });
 
+    function closeMobileNav(returnFocus) {
+      if (nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("is-locked");
+        if (returnFocus) toggleBtn.focus();
+      }
+    }
+
     // Tutup menu mobile saat salah satu tautan anchor diklik
     var navLinks = nav.querySelectorAll("a[href^='#']");
     navLinks.forEach(function (link) {
       link.addEventListener("click", function () {
-        if (nav.classList.contains("is-open")) {
-          nav.classList.remove("is-open");
-          toggleBtn.setAttribute("aria-expanded", "false");
-          document.body.classList.remove("is-locked");
-        }
+        closeMobileNav(false);
       });
+    });
+
+    // Tutup menu mobile dengan tombol Escape (aksesibilitas keyboard PRD §8.10)
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        closeMobileNav(true);
+      }
     });
 
     // Auto-hide sticky header saat scroll ke bawah, muncul saat scroll ke atas
@@ -455,6 +467,127 @@
   }
 
   /* --------------------------------------------------------------------------
+     9. KESIAPAN VIDEO HERO (PRD-LENGKAP §7 Tugas 3)
+        Menghormati prefers-reduced-motion: video tidak autoplay, poster tampil
+     -------------------------------------------------------------------------- */
+  function initHeroVideoReducedMotion() {
+    var heroVideos = document.querySelectorAll(".hero-figure video, video.hero-media");
+    if (!heroVideos.length) return;
+
+    function applyVideoMotionPreference(reduced) {
+      heroVideos.forEach(function (video) {
+        if (reduced) {
+          video.removeAttribute("autoplay");
+          video.autoplay = false;
+          try {
+            video.pause();
+            if (video.readyState > 0) {
+              video.currentTime = 0;
+            }
+            video.load();
+          } catch (e) {
+            // Abaikan bila lingkungan browser tidak mendukung pemutaran video
+          }
+        } else {
+          video.setAttribute("autoplay", "");
+          video.autoplay = true;
+          try {
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(function () {});
+            }
+          } catch (e) {
+            // Abaikan bila autoplay dibatasi kebijakan browser
+          }
+        }
+      });
+    }
+
+    applyVideoMotionPreference(prefersReducedMotion);
+
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", function (event) {
+          applyVideoMotionPreference(event.matches);
+        });
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     10. REVEAL SEKSI PROGRESIF (PRD-LENGKAP §3.4 & §7 Tugas 4)
+         Opacity 0->1 dan translateY 20px->0 selama 0,5 detik saat masuk viewport.
+         Konten tampil penuh bila JS tidak berjalan atau prefers-reduced-motion aktif.
+     -------------------------------------------------------------------------- */
+  function initSectionReveal() {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+    var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+    if (sections.length <= 1) return;
+
+    var viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
+    var pending = [];
+
+    sections.forEach(function (sec, idx) {
+      // Seksi pertama (hero) selalu tampil langsung
+      if (idx === 0) return;
+      var rect = sec.getBoundingClientRect();
+      if (rect.top > viewportH * 0.95) {
+        sec.classList.add("reveal-pending");
+        pending.push(sec);
+      }
+    });
+
+    if (!pending.length) return;
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px 80px 0px" });
+
+    pending.forEach(function (sec) {
+      revealObserver.observe(sec);
+    });
+
+    function revealVisibleOrPassed() {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      pending.forEach(function (sec) {
+        if (sec.classList.contains("is-revealed")) return;
+        if (sec.getBoundingClientRect().top <= vh + 80) {
+          sec.classList.add("is-revealed");
+          revealObserver.unobserve(sec);
+        }
+      });
+    }
+
+    function revealAll() {
+      pending.forEach(function (sec) {
+        sec.classList.add("is-revealed");
+        revealObserver.unobserve(sec);
+      });
+    }
+
+    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
+    window.addEventListener("resize", revealVisibleOrPassed, { passive: true });
+    window.addEventListener("hashchange", revealVisibleOrPassed);
+    window.addEventListener("beforeprint", revealAll);
+
+    if (window.matchMedia) {
+      var mqReveal = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (typeof mqReveal.addEventListener === "function") {
+        mqReveal.addEventListener("change", function (event) {
+          if (event.matches) revealAll();
+        });
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      INISIALISASI SAAT DOM SIAP
      -------------------------------------------------------------------------- */
   document.addEventListener("DOMContentLoaded", function () {
@@ -466,6 +599,8 @@
     initTeacherCarousel();
     initNewsAgendaToggle();
     initClientSearch();
+    initHeroVideoReducedMotion();
+    initSectionReveal();
   });
 })();
 
