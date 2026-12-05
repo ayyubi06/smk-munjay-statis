@@ -26,7 +26,8 @@ Berkas sumber yang berhasil diambil:
 ### Gerak (yang kemarin tidak didapatkan)
 - Transisi dominan: `all .5s` (244 kali), `.3s` (190+123 kali), `.7s` (102 kali), `all 1s` (28 kali). Tanpa kurva easing khusus pada mayoritas aturan, artinya easing bawaan browser.
 - Keyframes: `marquee` (teks berjalan, 20s linear infinite), `rotate` dan `infinite-spinning` (putaran lambat 30s dan 50s linear infinite, dipakai elemen segel berputar).
-- Segel (`.ssa_seal`): diposisikan tepat di tengah wadahnya (`left:50%; top:50%; translate(-50%,-50%)`), mulai `opacity:0` dan `scale(0)`, lalu membesar ke `scale(1)` dengan transisi transform 1s saat kelas `.animate` aktif. Jadi badge muncul dengan animasi membesar, bukan diam.
+- Segel preloader (`.preloader .ssa_seal`): diposisikan tepat di tengah layar (`left:50%; top:50%; translate(-50%,-50%)`), mulai `opacity:0` dan `scale(0)`, lalu membesar ke `scale(1)` dengan transisi transform 1s saat kelas `.animate` aktif. Ini segel layar pemuatan, bukan badge hero.
+- Badge hero (`.circular-button`): `position:relative` di dalam aliran layout hero, ukuran 91px, 129px (800px ke atas), 160px (1000px ke atas). Cincin teksnya berputar `infinite-spinning` 30s linear infinite; ikon tengahnya bertransisi `all 1s`. Posisinya di hero hasil layout, bukan top persen; angka persen hasil ukur visual adalah posisi render-nya.
 - Hero: video asli dengan atribut `autoplay loop muted playsinline`, sumber DASH (.mpd) dengan cadangan MP4 1080p, poster JPG. Terkonfirmasi dari tag `<video>`, bukan tebakan.
 
 ### Breakpoint (dari @media)
@@ -37,7 +38,7 @@ Berkas sumber yang berhasil diambil:
 
 ## Koreksi terhadap inspeksi visual sebelumnya
 
-1. Posisi badge: perkiraan visual kemarin menyebut pusat badge sekitar 13% dari atas video (22% pada lebar 691px). Sumber menunjukkan segel dipusatkan di tengah wadahnya sendiri; angka persen kemarin mengukur wadah yang salah. Untuk SMK, yang ditiru adalah perilaku segelnya: tengah wadah, muncul membesar 1 detik.
+1. Posisi badge: perkiraan visual kemarin menyebut pusat badge sekitar 13% dari atas video (22% pada lebar 691px). Sumber menunjukkan badge hero adalah `.circular-button` yang duduk di aliran layout hero, bukan diposisikan dengan top persen; angka persen kemarin mengukur hasil render-nya dan tetap menjadi target visual yang wajar. Segel yang dipusatkan di tengah layar adalah segel preloader, komponen berbeda.
 2. Durasi animasi: kemarin tidak diketahui sama sekali. Sumber: .3s, .5s, .7s, 1s, easing bawaan.
 3. Hero video: kemarin disimpulkan dari pengamatan layar. Sumber mengonfirmasi autoplay + loop + muted + playsinline dengan DASH/MP4.
 4. Warna: kemarin disebut biru-emas secara umum. Sumber: navy #041e42 dan emas #ffb81c. (SMK tetap memakai palet hijaunya sendiri sesuai PRD; yang ditiru adalah peran warnanya, bukan nilainya.)
